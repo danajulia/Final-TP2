@@ -20,7 +20,6 @@
   },
   "homepage": "https://github.com/danajulia/Final-TP2#readme",
   "dependencies": {
-    "express": "^5.3.0",
-    "zod": "^4.6.7"
+    "express": "^5.3.0"
   }
 }

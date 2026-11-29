@@ -1,9 +1,11 @@
-import buscarPorId from "../usecases/buscarPorId.js";
+function makeUseCases(dao, useCases) {
+    const result = {};
 
-function makeUseCases(dao) {
-    return {
-        buscarPorId: (id) => buscarPorId(id, dao)
-    };
+    for (const [nombre, casoDeUso] of Object.entries(useCases)) {
+        result[nombre] = (...args) => casoDeUso(...args, dao);
+    }
+
+    return result;
 }
 
 export default makeUseCases;

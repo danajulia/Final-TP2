@@ -1,15 +1,27 @@
+
 import express from "express";
 
+import logger from "./middlewares/logger.js";
+import notFound from "./middlewares/notFound.js";
+import errorHandler from "./middlewares/errorHandler.js";
+import router from "./routes/index.js";
+
 const app = express();
+
+// Middlewares generales
 app.use(express.json());
+app.use(logger);
+
+// Rutas
+app.use("/api", router);
+
+// Manejo de rutas inexistentes
+app.use(notFound);
+
+// Manejo centralizado de errores
+app.use(errorHandler);
 
 const PORT = 3000;
-
-app.get("/", (req, res) => {
-    res.status(200).json({
-        mensaje: "API funcionando correctamente"
-    });
-});
 
 app.listen(PORT, () => {
     console.log(`Servidor escuchando en el puerto ${PORT}`);
