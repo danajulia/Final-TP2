@@ -1,6 +1,6 @@
 import BaseDAO from "../interfaces/BaseDao.js";
 
-class MemoryDAO extends BaseDAO {
+class MemoryDao extends BaseDAO {
     constructor() {
         super();
         this.datos = [];
@@ -47,4 +47,4 @@ class MemoryDAO extends BaseDAO {
     }
 }
 
-export default MemoryDAO;
+export default MemoryDao;

@@ -7,7 +7,7 @@ import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
 
 // DAO
-import MemoryDAO from "./dao/memory/MemoryDAO.js";
+import MemoryDao from "./dao/memory/MemoryDao.js";
 
 // Use Cases
 import obtenerTodos from "./usecases/obtenerTodos.js";
@@ -21,7 +21,7 @@ import makeRouter from "./routes/index.js";
 const app = express();
 
 // 1. Creamos el DAO
-const dao = new MemoryDAO();
+const dao = new MemoryDao();
 
 // 2. Construimos los casos de uso
 const useCases = makeUseCases(dao, {
