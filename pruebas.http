@@ -1,0 +1,46 @@
+
+@baseUrl = http://localhost:3000/api
+
+### 1. GET - Obtener todos los registros
+GET {{baseUrl}}
+
+
+### 2. POST - Crear primer registro
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "id": 1,
+    "nombre": "Prueba"
+}
+
+
+### 3. POST - Crear segundo registro
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "id": 2,
+    "nombre": "Segundo registro"
+}
+
+
+### 4. GET - Buscar por ID
+GET {{baseUrl}}/1
+
+
+### 5. PUT - Actualizar un registro
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "nombre": "Registro actualizado"
+}
+
+
+### 6. DELETE - Eliminar un registro
+DELETE {{baseUrl}}/1
+
+
+### 7. GET - Ruta inexistente
+GET {{baseUrl}}/ruta-inexistente
