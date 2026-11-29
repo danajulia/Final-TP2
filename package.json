@@ -1,0 +1,25 @@
+{
+  "name": "final-tp2",
+  "version": "1.0.0",
+  "description": "Proyecto base para el examen final de TP2",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danajulia/Final-TP2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/danajulia/Final-TP2/issues"
+  },
+  "homepage": "https://github.com/danajulia/Final-TP2#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
