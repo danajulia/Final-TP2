@@ -1,12 +1,39 @@
 
 import express from "express";
 
+// Middlewares
 import logger from "./middlewares/logger.js";
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
-import router from "./routes/index.js";
+
+// DAO
+import MemoryDAO from "./dao/memory/MemoryDAO.js";
+
+// Use Cases
+import obtenerTodos from "./usecases/obtenerTodos.js";
+import crear from "./usecases/crear.js";
+
+// Factories
+import makeUseCases from "./factories/useCasesFactory.js";
+import makeController from "./controllers/makeController.js";
+import makeRouter from "./routes/index.js";
 
 const app = express();
+
+// 1. Creamos el DAO
+const dao = new MemoryDAO();
+
+// 2. Construimos los casos de uso
+const useCases = makeUseCases(dao, {
+    obtenerTodos,
+    crear
+});
+
+// 3. Construimos el controller
+const controller = makeController(useCases);
+
+// 4. Construimos el router
+const router = makeRouter(controller);
 
 // Middlewares generales
 app.use(express.json());
