@@ -16,24 +16,20 @@ function makeController(useCases) {
         };
     }
 
-    if (useCases.crear) {
-        controller.crear = async (req, res) => {
-            const resultado = await useCases.crear(req.body);
-            return res.status(201).json(resultado);
-        };
-    }
+    if (useCases.registrarDron) {
+        controller.registrarDron = async (req, res) => {
+            const resultado = await useCases.registrarDron(req.body);
 
-    if (useCases.actualizar) {
-        controller.actualizar = async (req, res) => {
-            const resultado = await useCases.actualizar(req.params.id, req.body);
-            return res.status(200).json(resultado);
-        };
-    }
+            if (resultado.estado === "validacion_fallida") {
+                return res.status(400).json({ guardado: false });
+            }
 
-    if (useCases.eliminar) {
-        controller.eliminar = async (req, res) => {
-            await useCases.eliminar(req.params.id);
-            return res.status(204).send();
+            const statusCode = resultado.estado === "creado" ? 201 : 200;
+
+            return res.status(statusCode).json({
+                guardado: true,
+                alerta: resultado.alerta
+            });
         };
     }
 
