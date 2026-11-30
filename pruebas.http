@@ -1,0 +1,35 @@
+### Registrar reporte (alta; cerca de Z01, debe generar alerta)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{
+  "id": "DRN105",
+  "latitud": -34.6037,
+  "longitud": -58.3816,
+  "altura": 45
+}
+
+### Listar último reporte de cada dron
+GET http://localhost:3000/drones
+
+### Actualizar el mismo dron (debe responder 200)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{
+  "id": "DRN105",
+  "latitud": 0,
+  "longitud": 0,
+  "altura": 45
+}
+
+### Validación fallida (debe responder 400 con { "guardado": false })
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{
+  "id": "DRN10",
+  "latitud": -34.6037,
+  "longitud": -58.3816,
+  "altura": 45
+}

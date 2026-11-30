@@ -13,8 +13,8 @@ function distanciaGPS(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-async function detectarAlerta(dron, zonaDAO) {
-    const zonas = await zonaDAO.obtenerTodos();
+async function detectarAlerta(dron, zonaDao) {
+    const zonas = await zonaDao.obtenerTodas();
     let alertaMasCercana = null;
 
     for (const zona of zonas) {
