@@ -4,7 +4,7 @@ function makeController(useCases) {
 
     if (useCases.obtenerTodos) {
         controller.obtenerTodos = async (req, res) => {
-            const resultado = await useCases.obtenerTodos(req.query);
+            const resultado = await useCases.obtenerTodos();
             return res.status(200).json(resultado);
         };
     }
