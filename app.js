@@ -16,8 +16,8 @@ const router = makeContainer();
 app.use(express.json());
 app.use(logger);
 
-// Rutas
-app.use("/api", router);
+// Únicos endpoints funcionales del examen: GET y POST /drones
+app.use("/drones", router);
 
 // Manejo de rutas inexistentes
 app.use(notFound);
