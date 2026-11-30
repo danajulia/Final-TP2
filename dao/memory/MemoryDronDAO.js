@@ -1,6 +1,6 @@
-import BaseDAO from "../interfaces/BaseDao.js";
+import DronDao from "../interfaces/DronDao.js";
 
-class MemoryDronDAO extends BaseDAO {
+class MemoryDronDao extends DronDao {
     constructor() {
         super();
         this.drones = new Map();
@@ -33,4 +33,4 @@ class MemoryDronDAO extends BaseDAO {
     }
 }
 
-export default MemoryDronDAO;
+export default MemoryDronDao;

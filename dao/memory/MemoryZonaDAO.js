@@ -1,4 +1,6 @@
-const ZONAS_RESTRINGIDAS = [
+import ZonaDao from "../interfaces/ZonaDao.js";
+
+const zonasRestringidas = [
     {
         idZona: "Z01",
         nombre: "Helipuerto",
@@ -29,10 +31,10 @@ const ZONAS_RESTRINGIDAS = [
     }
 ];
 
-class MemoryZonaDAO {
-    async obtenerTodos() {
-        return ZONAS_RESTRINGIDAS.map(zona => ({ ...zona }));
+class MemoryZonaDao extends ZonaDao {
+    async obtenerTodas() {
+        return zonasRestringidas.map(zona => ({ ...zona }));
     }
 }
 
-export default MemoryZonaDAO;
+export default MemoryZonaDao;

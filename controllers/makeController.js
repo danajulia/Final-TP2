@@ -9,13 +9,6 @@ function makeController(useCases) {
         };
     }
 
-    if (useCases.obtenerPorId) {
-        controller.obtenerPorId = async (req, res) => {
-            const resultado = await useCases.obtenerPorId(req.params.id);
-            return res.status(200).json(resultado);
-        };
-    }
-
     if (useCases.registrarDron) {
         controller.registrarDron = async (req, res) => {
             const resultado = await useCases.registrarDron(req.body);
