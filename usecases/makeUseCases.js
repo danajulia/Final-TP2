@@ -1,10 +1,10 @@
 import obtenerTodos from "./obtenerTodos.js";
-import crear from "./crear.js";
+import registrarDron from "./registrarDron.js";
 
-function makeUseCases(dao) {
+function makeUseCases({ dronDAO, zonaDAO }) {
     return {
-        obtenerTodos: () => obtenerTodos(dao),
-        crear: (datos) => crear(datos, dao)
+        obtenerTodos: () => obtenerTodos(dronDAO),
+        registrarDron: (datos) => registrarDron(datos, dronDAO, zonaDAO)
     };
 }
 
